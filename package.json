@@ -1,0 +1,27 @@
+{
+  "name": "sts_cycle",
+  "version": "1.0.0",
+  "description": "로그라이크 스타일 웹 게임",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KtoK21/ai-dev-setup.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/KtoK21/ai-dev-setup/issues"
+  },
+  "homepage": "https://github.com/KtoK21/ai-dev-setup#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

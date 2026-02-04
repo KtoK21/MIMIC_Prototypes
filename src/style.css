@@ -1,0 +1,46 @@
+/* ===== 글로벌 리셋 및 CSS 변수 ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-panel: #1a1a1a;
+  --bg-panel-hover: #252525;
+  --border-gold: #c9a227;
+  --border-gold-dim: #8b7355;
+  --border-dim: #333;
+  --text-gold: #d4a84b;
+  --text-light: #e8e8e8;
+  --text-dim: #888;
+  --glow-gold: rgba(201, 162, 39, 0.4);
+  --danger-red: #c44;
+  --danger-bg: rgba(204, 68, 68, 0.2);
+  --warning-yellow: #ca2;
+  --safe-green: #4a4;
+  --pollution-green: #4caf50;
+  --pollution-yellow: #ff9800;
+  --pollution-red: #f44336;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at center, rgba(30, 25, 15, 0.8) 0%, transparent 70%),
+    var(--bg-dark);
+}

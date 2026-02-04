@@ -1,0 +1,124 @@
+/* 허브 화면 스타일 */
+
+.hub-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.hub-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hub-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--text-gold);
+  text-shadow: 0 0 30px var(--glow-gold);
+  letter-spacing: 0.3em;
+  margin: 0 0 0.5rem 0;
+}
+
+.hub-subtitle {
+  font-size: 1rem;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+/* 게임 카드 그리드 */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg-panel);
+  border: 2px solid var(--border-dim);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.game-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px var(--glow-gold);
+}
+
+.game-card-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.game-card-info {
+  flex: 1;
+}
+
+.game-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.game-card-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.game-card-version {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+
+/* 뒤로가기 버튼 */
+.back-to-hub {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  border-radius: 8px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 0.85rem;
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.back-to-hub:hover {
+  border-color: var(--border-gold);
+  color: var(--text-gold);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .hub-title {
+    font-size: 2rem;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    padding: 1rem;
+  }
+}

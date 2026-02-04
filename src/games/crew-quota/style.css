@@ -1,0 +1,401 @@
+/* === 크루 할당량 (crew-quota) 전용 스타일 === */
+
+/* 할당량 바 */
+[data-game="crew-quota"] .quota-container {
+  margin-top: 0.5rem;
+}
+
+[data-game="crew-quota"] .quota-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-dim, #999);
+}
+
+[data-game="crew-quota"] .quota-numbers {
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+[data-game="crew-quota"] .quota-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[data-game="crew-quota"] .quota-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+[data-game="crew-quota"] .quota-fill.quota-met {
+  background: linear-gradient(90deg, #4ade80, #22c55e);
+}
+
+[data-game="crew-quota"] .quota-fill.quota-warning {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+[data-game="crew-quota"] .quota-fill.quota-danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+/* 라운드 정보 */
+[data-game="crew-quota"] .round-info {
+  text-align: center;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-dim, #999);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 0.75rem;
+}
+
+/* === 행동 결과 팝업 === */
+[data-game="crew-quota"] .action-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: cq-fade-in 0.3s ease;
+}
+
+[data-game="crew-quota"] .action-popup {
+  background: #1a1a2e;
+  border: 2px solid var(--game-accent, #ef4444);
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 420px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: cq-popup-slide-up 0.4s ease;
+}
+
+[data-game="crew-quota"] .popup-header h2 {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: var(--game-accent, #ef4444);
+  font-size: 1.3rem;
+}
+
+/* 행동 목록 */
+[data-game="crew-quota"] .action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+[data-game="crew-quota"] .action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+[data-game="crew-quota"] .action-row.action-positive {
+  background: rgba(74, 222, 128, 0.1);
+  border-left: 3px solid #4ade80;
+}
+
+[data-game="crew-quota"] .action-row.action-negative {
+  background: rgba(248, 113, 113, 0.1);
+  border-left: 3px solid #f87171;
+}
+
+[data-game="crew-quota"] .action-row.action-reset {
+  background: rgba(239, 68, 68, 0.25);
+  border-left: 3px solid #ef4444;
+  animation: cq-action-shake 0.5s ease;
+}
+
+[data-game="crew-quota"] .action-name {
+  flex: 1;
+}
+
+[data-game="crew-quota"] .action-score {
+  font-weight: bold;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+[data-game="crew-quota"] .action-positive .action-score {
+  color: #4ade80;
+}
+
+[data-game="crew-quota"] .action-negative .action-score {
+  color: #f87171;
+}
+
+[data-game="crew-quota"] .action-reset .action-score {
+  color: #ef4444;
+}
+
+[data-game="crew-quota"] .action-scrap {
+  font-size: 0.8rem;
+  color: #fbbf24;
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+/* 총합 */
+[data-game="crew-quota"] .action-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+[data-game="crew-quota"] .action-total.total-positive {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+}
+
+[data-game="crew-quota"] .action-total.total-negative {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+}
+
+[data-game="crew-quota"] .scrap-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+[data-game="crew-quota"] .popup-footer {
+  text-align: center;
+  padding: 0.5rem 0;
+  color: var(--text-dim, #999);
+  font-size: 0.9rem;
+}
+
+[data-game="crew-quota"] .current-score {
+  font-weight: bold;
+}
+
+/* 전원 사망 경고 */
+[data-game="crew-quota"] .reset-warning {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 2px solid #ef4444;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  font-weight: 900;
+  text-align: center;
+  font-size: 1rem;
+  animation: cq-action-shake 0.6s ease;
+}
+
+/* 확인 버튼 */
+[data-game="crew-quota"] .dismiss-popup-btn {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--game-accent, #ef4444);
+  color: #fff;
+  border: none;
+  transition: opacity 0.2s;
+}
+
+[data-game="crew-quota"] .dismiss-popup-btn:hover {
+  opacity: 0.85;
+}
+
+/* === 정비소 화면 === */
+[data-game="crew-quota"] .quota-achieved-banner {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #4ade80;
+  border-radius: 8px;
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+  font-weight: bold;
+  text-align: center;
+  animation: cq-banner-pop 0.5s ease-out;
+}
+
+[data-game="crew-quota"] .next-quota-info {
+  text-align: center;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-dim, #999);
+  font-size: 0.85rem;
+}
+
+[data-game="crew-quota"] .workshop-money {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  flex-wrap: wrap;
+}
+
+[data-game="crew-quota"] .money-label {
+  font-size: 0.9rem;
+  color: var(--text-dim, #999);
+}
+
+[data-game="crew-quota"] .money-value {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fbbf24;
+}
+
+[data-game="crew-quota"] .money-warning {
+  font-size: 0.75rem;
+  color: #f87171;
+}
+
+/* === 게임오버 === */
+[data-game="crew-quota"] .quota-death {
+  background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.15) 0%, transparent 70%);
+}
+
+[data-game="crew-quota"] .round-highlight {
+  color: var(--game-accent, #ef4444);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* === 미니게임 팝업 오버레이 === */
+[data-game="crew-quota"] .mini-game-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: cq-fade-in 0.3s ease;
+}
+
+[data-game="crew-quota"] .mini-game-popup {
+  background: #0a0a1e;
+  border: 2px solid var(--game-accent, #ef4444);
+  border-radius: 16px;
+  padding: 1rem;
+  max-width: 520px;
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: cq-popup-slide-up 0.4s ease;
+}
+
+[data-game="crew-quota"] .mini-game-header h2 {
+  margin: 0;
+  text-align: center;
+  color: var(--game-accent, #ef4444);
+  font-size: 1.2rem;
+}
+
+/* 미니게임 HUD */
+[data-game="crew-quota"] .mini-game-hud {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 480px;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+
+[data-game="crew-quota"] .mini-game-hud .hud-lives {
+  color: #f87171;
+}
+
+[data-game="crew-quota"] .mini-game-hud .hud-timer {
+  color: #fbbf24;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-game="crew-quota"] .mini-game-hud .hud-score {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+[data-game="crew-quota"] .mini-game-hud .hud-scrap {
+  color: #fbbf24;
+}
+
+/* 미니게임 소지 아이템 */
+[data-game="crew-quota"] .mini-game-hud-item {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  color: #999;
+  font-size: 0.8rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 미니게임 캔버스 */
+[data-game="crew-quota"] .mini-game-canvas {
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+
+/* === 애니메이션 === */
+@keyframes cq-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes cq-popup-slide-up {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes cq-action-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-6px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+  90% { transform: translateX(2px); }
+}
+
+@keyframes cq-banner-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}

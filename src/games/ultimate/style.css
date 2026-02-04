@@ -1,0 +1,529 @@
+/* ===== 대박 던전 패널 ===== */
+
+[data-game="ultimate"] .jackpot-dungeon {
+  border-color: #fbbf24;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+  animation: jackpot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes jackpot-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.5); }
+}
+
+[data-game="ultimate"] .jackpot-dungeon .panel-title {
+  color: #fbbf24;
+}
+
+[data-game="ultimate"] .jackpot-badge {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+[data-game="ultimate"] .jackpot-unknown {
+  color: #ef4444;
+  font-weight: bold;
+  animation: blink-text 1.5s ease-in-out infinite;
+}
+
+@keyframes blink-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== ??? 노드 패널 ===== */
+
+[data-game="ultimate"] .node-mystery {
+  border-color: #8b5cf6;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.1) 0%, transparent 100%);
+}
+
+[data-game="ultimate"] .node-mystery .panel-title {
+  color: #8b5cf6;
+}
+
+[data-game="ultimate"] .mystery-text {
+  color: #a78bfa;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ===== 던전 결과 팝업 ===== */
+
+[data-game="ultimate"] .dungeon-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+[data-game="ultimate"] .dungeon-popup {
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+}
+
+[data-game="ultimate"] .dungeon-popup h3 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+[data-game="ultimate"] .popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+[data-game="ultimate"] .popup-line {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+[data-game="ultimate"] .popup-line.wipe {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+[data-game="ultimate"] .popup-line.jackpot {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+[data-game="ultimate"] .popup-line.scrap {
+  color: #4ade80;
+}
+
+[data-game="ultimate"] .popup-line.pollution {
+  color: #f97316;
+}
+
+[data-game="ultimate"] .popup-line.destroy {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+[data-game="ultimate"] .popup-line.revealed-danger {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+[data-game="ultimate"] .popup-gameover {
+  color: #ef4444;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+[data-game="ultimate"] .popup-close-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 2rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #2a2a3e;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+[data-game="ultimate"] .popup-close-btn:hover {
+  background: #3a3a4e;
+}
+
+/* ===== 미스터리 이벤트 안내 ===== */
+
+[data-game="ultimate"] .mystery-announce-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+[data-game="ultimate"] .mystery-announce {
+  background: #1a1a2e;
+  border: 1px solid #8b5cf6;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 350px;
+  width: 90%;
+  text-align: center;
+}
+
+[data-game="ultimate"] .mystery-announce h3 {
+  margin: 0 0 1.5rem;
+  color: #8b5cf6;
+}
+
+[data-game="ultimate"] .mystery-reveal {
+  margin: 1rem 0 1.5rem;
+}
+
+[data-game="ultimate"] .mystery-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+[data-game="ultimate"] .mystery-name {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+[data-game="ultimate"] .mystery-confirm-btn {
+  padding: 0.6rem 2rem;
+  border: 1px solid #8b5cf6;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.2);
+  color: #c4b5fd;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+[data-game="ultimate"] .mystery-confirm-btn:hover {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+/* ===== 도박장 ===== */
+
+[data-game="ultimate"] .casino-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+[data-game="ultimate"] .casino-screen h2 {
+  margin: 0;
+  color: #fbbf24;
+}
+
+[data-game="ultimate"] .roulette-tiers {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[data-game="ultimate"] .roulette-btn {
+  background: #1a1a2e;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+  text-align: center;
+}
+
+[data-game="ultimate"] .roulette-btn:hover:not(.disabled) {
+  border-color: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+
+[data-game="ultimate"] .roulette-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[data-game="ultimate"] .roulette-btn.roulette-warning {
+  border-color: #ef4444;
+}
+
+[data-game="ultimate"] .roulette-tier {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #fbbf24;
+}
+
+[data-game="ultimate"] .roulette-cost {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+}
+
+[data-game="ultimate"] .roulette-warn-text {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 0.3rem;
+}
+
+[data-game="ultimate"] .roulette-result {
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 200px;
+}
+
+[data-game="ultimate"] .roulette-result.result-loss {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+[data-game="ultimate"] .roulette-result.result-win {
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+[data-game="ultimate"] .result-label {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+[data-game="ultimate"] .result-loss .result-label {
+  color: #ef4444;
+}
+
+[data-game="ultimate"] .result-win .result-label {
+  color: #4ade80;
+}
+
+[data-game="ultimate"] .result-detail {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+}
+
+[data-game="ultimate"] .casino-leave-btn {
+  padding: 0.6rem 2rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #2a2a3e;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+[data-game="ultimate"] .casino-leave-btn:hover {
+  background: #3a3a4e;
+}
+
+/* ===== 선택 이벤트 (축복/저주) ===== */
+
+[data-game="ultimate"] .choice-event-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+[data-game="ultimate"] .choice-event-screen h2 {
+  margin: 0;
+}
+
+[data-game="ultimate"] .choice-event-subtitle {
+  color: #94a3b8;
+  margin: 0;
+}
+
+[data-game="ultimate"] .choice-event-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+[data-game="ultimate"] .choice-event-btn {
+  background: #1a1a2e;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 1rem;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+[data-game="ultimate"] .choice-event-btn:hover:not(.disabled) {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+[data-game="ultimate"] .choice-event-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[data-game="ultimate"] .choice-event-label {
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+[data-game="ultimate"] .choice-event-desc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 0.3rem;
+}
+
+/* ===== 정비소 전환 연출 ===== */
+
+[data-game="ultimate"] .conversion-info {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+[data-game="ultimate"] .conversion-row {
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+[data-game="ultimate"] .conversion-row.cost-warning {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+[data-game="ultimate"] .btn-danger {
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+/* ===== 게임오버 지역 강조 ===== */
+
+[data-game="ultimate"] .area-highlight {
+  font-size: 1.4em;
+  color: #fbbf24;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+[data-game="ultimate"] .cost-death .death-overlay {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.1) 0%, transparent 60%);
+}
+
+/* ===== 룰렛 릴 애니메이션 ===== */
+
+[data-game="ultimate"] .reel-viewport {
+  width: 200px;
+  height: 60px;
+  overflow: hidden;
+  border: 2px solid #fbbf24;
+  border-radius: 10px;
+  background: #0f0f1a;
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+[data-game="ultimate"] .reel-viewport::before,
+[data-game="ultimate"] .reel-viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+[data-game="ultimate"] .reel-viewport::before {
+  top: 0;
+  background: linear-gradient(to bottom, #0f0f1a, transparent);
+}
+
+[data-game="ultimate"] .reel-viewport::after {
+  bottom: 0;
+  background: linear-gradient(to top, #0f0f1a, transparent);
+}
+
+[data-game="ultimate"] .reel-strip {
+  display: flex;
+  flex-direction: column;
+  animation: reel-spin 2.5s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes reel-spin {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(var(--reel-final-offset));
+  }
+}
+
+[data-game="ultimate"] .reel-item {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+[data-game="ultimate"] .reel-item.reel-loss {
+  color: #ef4444;
+}
+
+[data-game="ultimate"] .reel-item.reel-win {
+  color: #4ade80;
+}
+
+[data-game="ultimate"] .reel-item.reel-jackpot {
+  color: #fbbf24;
+}
+
+[data-game="ultimate"] .reel-item.reel-final {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* 결과 pop-in 애니메이션 */
+[data-game="ultimate"] .result-reveal {
+  animation: result-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes result-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 스핀 중 나가기 버튼 비활성 */
+[data-game="ultimate"] .casino-leave-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

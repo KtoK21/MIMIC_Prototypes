@@ -1,0 +1,22 @@
+/* 상점 노드 패널 */
+[data-game="workshop-and-shop"] .node-shop .panel-title {
+  color: #c084fc;
+}
+
+/* 티어 미해금 업그레이드 */
+[data-game="workshop-and-shop"] .upgrade-item.tier-locked {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+[data-game="workshop-and-shop"] .upgrade-item.tier-locked .upgrade-cost {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* 상점 방문 횟수 안내 */
+[data-game="workshop-and-shop"] .shop-visits-info {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}

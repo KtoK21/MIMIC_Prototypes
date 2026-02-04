@@ -1,0 +1,9 @@
+/* 콤보 던전 전용 스타일 */
+[data-game="combo-dungeon"] .combo-highlight {
+  font-size: 1.4em;
+  color: var(--text-gold);
+  font-weight: bold;
+  border-bottom: 1px solid var(--border-gold-dim);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}

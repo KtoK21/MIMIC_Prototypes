@@ -1,0 +1,754 @@
+/* === 아이템 헌터 커스텀 스타일 === */
+
+/* 필수 아이템 행 */
+[data-game="item-hunter"] .required-items-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border-gold-dim, #444);
+  margin-top: 0.5rem;
+}
+
+[data-game="item-hunter"] .required-label {
+  color: var(--text-dim, #999);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+[data-game="item-hunter"] .required-items {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+[data-game="item-hunter"] .required-item {
+  font-size: 1.1rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-game="item-hunter"] .required-item.has {
+  color: #4ade80;
+}
+
+[data-game="item-hunter"] .required-item.missing {
+  color: #f87171;
+}
+
+[data-game="item-hunter"] .required-or {
+  color: var(--text-dim, #666);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+[data-game="item-hunter"] .required-threshold {
+  font-size: 0.9rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+
+[data-game="item-hunter"] .required-threshold.has {
+  color: #60a5fa;
+}
+
+[data-game="item-hunter"] .required-threshold.missing {
+  color: var(--text-dim, #666);
+}
+
+/* 정비소 고정 패널 */
+[data-game="item-hunter"] .workshop-fixed {
+  border-style: dashed;
+  border-color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .workshop-fixed .panel-title {
+  color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .workshop-ready .workshop-status {
+  color: #4ade80;
+}
+
+[data-game="item-hunter"] .workshop-alt-ready .workshop-status {
+  color: #60a5fa;
+}
+
+[data-game="item-hunter"] .workshop-warning .workshop-status {
+  color: #f87171;
+  font-weight: bold;
+}
+
+[data-game="item-hunter"] .workshop-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+[data-game="item-hunter"] .ws-required-list {
+  display: flex;
+  gap: 0.25rem;
+}
+
+[data-game="item-hunter"] .ws-required-item {
+  font-size: 1.1rem;
+}
+
+[data-game="item-hunter"] .ws-required-item.has {
+  opacity: 1;
+}
+
+[data-game="item-hunter"] .ws-required-item.missing {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* 인벤토리 패널 */
+[data-game="item-hunter"] .inventory-panel {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-gold-dim, #444);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-game="item-hunter"] .inventory-label {
+  font-size: 0.9rem;
+  color: var(--text-dim, #999);
+  margin-bottom: 0.5rem;
+}
+
+[data-game="item-hunter"] .inventory-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+[data-game="item-hunter"] .inventory-item {
+  position: relative;
+  font-size: 1.5rem;
+  padding: 0.25rem;
+}
+
+[data-game="item-hunter"] .item-count {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  font-size: 0.65rem;
+  background: var(--game-accent, #fbbf24);
+  color: #000;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+[data-game="item-hunter"] .inventory-empty {
+  color: var(--text-dim, #666);
+  font-size: 0.85rem;
+}
+
+/* 컬렉션 패널 */
+[data-game="item-hunter"] .collection-panel {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+[data-game="item-hunter"] .collection-toggle {
+  background: none;
+  border: 1px solid var(--border-gold-dim, #444);
+  color: var(--text-dim, #999);
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+[data-game="item-hunter"] .collection-toggle:hover {
+  color: var(--text-gold, #ccc);
+  border-color: var(--text-gold, #ccc);
+}
+
+[data-game="item-hunter"] .collection-grid {
+  margin-top: 0.75rem;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  max-height: 500px;
+}
+
+[data-game="item-hunter"] .collection-grid.collapsed {
+  max-height: 0;
+  margin-top: 0;
+}
+
+[data-game="item-hunter"] .collection-header {
+  font-size: 0.85rem;
+  color: var(--text-dim, #999);
+  margin-bottom: 0.5rem;
+}
+
+[data-game="item-hunter"] .collection-items {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.25rem;
+  justify-items: center;
+}
+
+[data-game="item-hunter"] .collection-item {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  position: relative;
+}
+
+[data-game="item-hunter"] .collection-item.discovered {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-game="item-hunter"] .collection-item.undiscovered {
+  background: rgba(255, 255, 255, 0.03);
+  color: #555;
+  font-size: 0.9rem;
+}
+
+[data-game="item-hunter"] .col-count {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  font-size: 0.55rem;
+  background: var(--game-accent, #fbbf24);
+  color: #000;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* 컬렉션 하단 승리 안내 */
+[data-game="item-hunter"] .collection-footer {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--game-accent, #fbbf24);
+  opacity: 0.7;
+}
+
+/* 필수 아이템 획득 배너 */
+[data-game="item-hunter"] .required-found-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--game-accent, #fbbf24);
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.15);
+  animation: banner-pop 0.5s ease-out;
+}
+
+[data-game="item-hunter"] .found-label {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .found-items {
+  font-size: 1.8rem;
+  animation: item-bounce 0.6s ease-out;
+}
+
+/* 필수 아이템 획득 시 화면 플래시 */
+[data-game="item-hunter"] .found-flash {
+  animation: golden-flash 0.8s ease-out;
+}
+
+@keyframes banner-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes item-bounce {
+  0% { transform: scale(0); }
+  40% { transform: scale(1.4); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes golden-flash {
+  0% { box-shadow: inset 0 0 80px rgba(251, 191, 36, 0.5); }
+  100% { box-shadow: inset 0 0 0 transparent; }
+}
+
+/* 필수 아이템 획득 시 상태바 필수 항목 강조 */
+[data-game="item-hunter"] .found-flash .required-item.has {
+  animation: required-glow 1s ease-out;
+}
+
+@keyframes required-glow {
+  0% { text-shadow: 0 0 12px rgba(74, 222, 128, 0.9); transform: scale(1.3); }
+  100% { text-shadow: none; transform: scale(1); }
+}
+
+/* 정비소 화면 - 납품 섹션 */
+[data-game="item-hunter"] .submit-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border-gold-dim, #444);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-game="item-hunter"] .submit-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .submit-items {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+[data-game="item-hunter"] .submit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-gold-dim, #444);
+}
+
+[data-game="item-hunter"] .submit-item.has {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+[data-game="item-hunter"] .submit-item.missing {
+  border-color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+[data-game="item-hunter"] .submit-emoji {
+  font-size: 1.5rem;
+}
+
+[data-game="item-hunter"] .submit-status {
+  font-size: 0.75rem;
+}
+
+[data-game="item-hunter"] .submit-item.has .submit-status {
+  color: #4ade80;
+}
+
+[data-game="item-hunter"] .submit-item.missing .submit-status {
+  color: #f87171;
+}
+
+[data-game="item-hunter"] .submit-status-text {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+[data-game="item-hunter"] .submit-status-text.ready {
+  color: #4ade80;
+}
+
+[data-game="item-hunter"] .submit-status-text.warning {
+  color: #f87171;
+}
+
+/* 납품 방식 선택 */
+[data-game="item-hunter"] .submit-option {
+  padding: 1rem;
+  border: 1px solid var(--border-gold-dim, #444);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+[data-game="item-hunter"] .submit-option-ready {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.05);
+}
+
+[data-game="item-hunter"] .submit-option-alt {
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.05);
+}
+
+[data-game="item-hunter"] .submit-option-locked {
+  opacity: 0.5;
+}
+
+[data-game="item-hunter"] .submit-option-header {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .submit-option-desc {
+  font-size: 0.85rem;
+  color: var(--text-dim, #999);
+  margin-bottom: 0.5rem;
+}
+
+[data-game="item-hunter"] .submit-option-note {
+  font-size: 0.8rem;
+  color: #60a5fa;
+}
+
+[data-game="item-hunter"] .submit-threshold-status {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+[data-game="item-hunter"] .submit-divider {
+  text-align: center;
+  padding: 0.75rem 0;
+  color: var(--text-dim, #666);
+  font-size: 0.9rem;
+}
+
+[data-game="item-hunter"] .submit-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[data-game="item-hunter"] .submit-alt {
+  background: rgba(96, 165, 250, 0.15) !important;
+  border-color: #60a5fa !important;
+  color: #60a5fa !important;
+}
+
+/* 납품 완료 배너 */
+[data-game="item-hunter"] .submit-complete-banner {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid #4ade80;
+  border-radius: 8px;
+  background: rgba(74, 222, 128, 0.1);
+  color: #4ade80;
+  font-weight: bold;
+  text-align: center;
+  animation: banner-pop 0.5s ease-out;
+}
+
+/* 업그레이드 섹션 */
+[data-game="item-hunter"] .upgrade-section {
+  margin-bottom: 1rem;
+}
+
+[data-game="item-hunter"] .upgrade-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--text-dim, #999);
+}
+
+/* 레시피 비용 표시 */
+[data-game="item-hunter"] .recipe-cost {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-game="item-hunter"] .recipe-item {
+  font-size: 1.1rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+}
+
+[data-game="item-hunter"] .recipe-item.has {
+  background: rgba(74, 222, 128, 0.15);
+}
+
+[data-game="item-hunter"] .recipe-item.missing {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* 납품 버튼 */
+[data-game="item-hunter"] .submit-btn {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+[data-game="item-hunter"] .submit-danger {
+  background: rgba(248, 113, 113, 0.2) !important;
+  border-color: #f87171 !important;
+  color: #f87171 !important;
+}
+
+/* 게임오버 수집 현황 */
+[data-game="item-hunter"] .gameover-collection {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+[data-game="item-hunter"] .go-collection-label {
+  font-size: 0.85rem;
+  color: var(--text-dim, #999);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+[data-game="item-hunter"] .go-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.2rem;
+  justify-items: center;
+}
+
+[data-game="item-hunter"] .go-collection-item {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border-radius: 3px;
+}
+
+[data-game="item-hunter"] .go-collection-item.discovered {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-game="item-hunter"] .go-collection-item.undiscovered {
+  background: rgba(255, 255, 255, 0.03);
+  color: #555;
+  font-size: 0.7rem;
+}
+
+/* 지역 강조 (게임오버) */
+[data-game="item-hunter"] .area-highlight {
+  color: var(--game-accent, #fbbf24);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* 게임 클리어 화면 */
+[data-game="item-hunter"] .game-clear {
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+}
+
+[data-game="item-hunter"] .clear-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--game-accent, #fbbf24);
+  text-align: center;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+[data-game="item-hunter"] .clear-subtitle {
+  font-size: 1.2rem;
+  color: var(--game-accent, #fbbf24);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+[data-game="item-hunter"] .game-clear .gameover-collection {
+  border-color: var(--game-accent, #fbbf24);
+}
+
+[data-game="item-hunter"] .game-clear .go-collection-label {
+  color: var(--game-accent, #fbbf24);
+  font-weight: bold;
+}
+
+/* === 던전 결과 토스트 === */
+[data-game="item-hunter"] .dungeon-toast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 1.1rem;
+  animation: toast-slide-in 0.5s ease-out;
+}
+
+[data-game="item-hunter"] .toast-icon {
+  font-size: 1.5rem;
+}
+
+[data-game="item-hunter"] .toast-count {
+  font-size: 1rem;
+  margin-left: 0.25rem;
+}
+
+[data-game="item-hunter"] .toast-count.count-high {
+  color: #4ade80;
+}
+
+[data-game="item-hunter"] .toast-count.count-mid {
+  color: #a3a3a3;
+}
+
+[data-game="item-hunter"] .toast-count.count-low {
+  color: #666;
+}
+
+/* 성공 토스트 */
+[data-game="item-hunter"] .toast-success {
+  background: rgba(74, 222, 128, 0.15);
+  border: 2px solid #4ade80;
+  color: #4ade80;
+}
+
+/* 대박 토스트 */
+[data-game="item-hunter"] .toast-jackpot {
+  background: rgba(251, 191, 36, 0.2);
+  border: 2px solid #fbbf24;
+  color: #fbbf24;
+  animation: toast-slide-in 0.5s ease-out, toast-jackpot-glow 1.5s ease-in-out infinite;
+}
+
+/* 실패 토스트 */
+[data-game="item-hunter"] .toast-fail {
+  background: rgba(248, 113, 113, 0.2);
+  border: 2px solid #f87171;
+  color: #f87171;
+  animation: toast-slide-in 0.5s ease-out, toast-fail-shake 0.6s ease-out;
+}
+
+@keyframes toast-slide-in {
+  0% { transform: translateY(-30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toast-jackpot-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.6); }
+}
+
+@keyframes toast-fail-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(8px); }
+  45% { transform: translateX(-6px); }
+  60% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+/* === 미니게임 팝업 오버레이 === */
+[data-game="item-hunter"] .mini-game-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: ih-fade-in 0.3s ease;
+}
+
+[data-game="item-hunter"] .mini-game-popup {
+  background: #0a0a1e;
+  border: 2px solid var(--game-accent, #fbbf24);
+  border-radius: 16px;
+  padding: 1rem;
+  max-width: 520px;
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: ih-popup-slide-up 0.4s ease;
+}
+
+[data-game="item-hunter"] .mini-game-header h2 {
+  margin: 0;
+  text-align: center;
+  color: var(--game-accent, #fbbf24);
+  font-size: 1.2rem;
+}
+
+/* 미니게임 HUD */
+[data-game="item-hunter"] .mini-game-hud {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 480px;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+}
+
+[data-game="item-hunter"] .mini-game-hud .hud-lives {
+  color: #f87171;
+}
+
+[data-game="item-hunter"] .mini-game-hud .hud-timer {
+  color: #fbbf24;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-game="item-hunter"] .mini-game-hud .hud-collected {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+/* 미니게임 소지 아이템 */
+[data-game="item-hunter"] .mini-game-hud-item {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.3rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  color: #999;
+  font-size: 0.8rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 미니게임 캔버스 */
+[data-game="item-hunter"] .mini-game-canvas {
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  image-rendering: pixelated;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 미니게임 애니메이션 */
+@keyframes ih-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes ih-popup-slide-up {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
